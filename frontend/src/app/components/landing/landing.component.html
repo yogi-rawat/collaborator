@@ -1,0 +1,20 @@
+<div class="landing-container">
+  <div class="landing-card">
+    <h1>Welcome to Collaborator</h1>
+    <p class="subtitle">Enter your name to start collaborating</p>
+    <div class="input-group">
+      <input
+        type="text"
+        [(ngModel)]="userName"
+        placeholder="Enter your name"
+        class="name-input"
+        (keyup.enter)="joinSession()"
+        autofocus
+      />
+      <button (click)="joinSession()" class="join-button" [disabled]="!userName.trim()">
+        Join Session
+      </button>
+    </div>
+  </div>
+</div>
+

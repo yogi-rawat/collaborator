@@ -1,0 +1,60 @@
+<div class="collaboration-container">
+  <div class="main-content">
+    <div class="header">
+      <div class="header-left">
+        <h1>Collaboration Session</h1>
+        <p class="user-name">You are: {{ userName }}</p>
+      </div>
+      <button class="flip-button" (click)="flipVotes()">
+        {{ votesRevealed ? 'Hide Votes' : 'Flip' }}
+      </button>
+    </div>
+    
+    <div class="number-selection-area">
+      <h2>Select a Number</h2>
+      <div class="number-boxes">
+        <div
+          *ngFor="let number of availableNumbers"
+          class="number-box"
+          [class.selected]="isMySelection(number) && votesRevealed"
+          (click)="selectNumber(number)"
+        >
+          <div class="number-value">{{ number }}</div>
+          <div class="selection-indicators" *ngIf="votesRevealed">
+            <div
+              *ngFor="let user of getUsersWhoSelected(number)"
+              class="user-name-badge"
+              [title]="user.name + ' selected ' + number"
+            >
+              {{ user.name }}
+            </div>
+            <div *ngIf="getUsersWhoSelected(number).length === 0" class="no-selection">
+              No votes
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <h2>Participants</h2>
+    <div class="users-list">
+      <div
+        *ngFor="let user of users"
+        class="user-item"
+        [class.current-user]="user.id === userId"
+      >
+        <div class="user-avatar">{{ user.name.charAt(0).toUpperCase() }}</div>
+        <div class="user-info">
+          <div class="user-name">
+            {{ user.name }}
+            <span class="vote-tick" *ngIf="hasUserVoted(user.id)">✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="user-count">{{ users.length }} participant(s)</div>
+  </div>
+</div>
+
